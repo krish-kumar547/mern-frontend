@@ -1,0 +1,57 @@
+/* .group{
+    position: relative; */
+/* } */
+.main{
+
+    position: absolute;
+    padding-bottom: 80%;
+    padding-left: 50%;
+}
+.group{
+    
+    text-align: center;
+    background-image:url(" https://img.freepik.com/free-photo/two-young-beautiful-brunette-girls-nice-trendy-summer-clothes-sexy-carefree-women-posing-near-blue-wall-studio-female-hug-each-other_158538-15138.jpg?semt=ais_hybrid&w=740");
+    background-repeat: no-repeat;
+    padding: 400px 50px 200px 250px;
+    background-size: cover;
+    top:40%;
+    left:60%;
+    height: 120%;
+
+}
+#navbarSupportedContent{
+    text-align: center;
+}
+#uni{
+    height: 900px;
+    width: 100%;
+    padding: 20px;
+     margin: 140px;
+padding-top: 30px;
+margin-top: 20px;
+    background-image: url(https://www.gorgeautiful.com/wp-content/uploads/2020/10/2020-Summer-Beach-Holiday-Dress-Women-Casual-Floral-Print-15-760x1140.jpg);
+    /* text-align: center; */
+    font: 300;
+    background-repeat: no-repeat;
+
+}
+.button{
+    margin: 30%;
+    color: rgb(224, 231, 231);
+}
+.mtimg{
+    margin-top: 100px;
+    padding-top: 50px-0;
+}
+.overlaytext{
+    position: absolute;
+    bottom: 0;
+    background-color: #fff;
+    padding: 30px;
+    left: -45%;
+}
+#head{
+    background-color:#baa6f7;
+    color: aliceblue;
+
+}
