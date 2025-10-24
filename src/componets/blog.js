@@ -270,7 +270,7 @@ export default function Blog() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/Blog")
+    fetch(`${process.env.REACT_APP_API_URL}/api/Blog`)
       .then((res) => res.json())
       .then((data) => setItems(data))
       .catch((err) => console.log(err));

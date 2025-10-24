@@ -15,7 +15,7 @@ export default function Contact(){
     });
 
     try{
-      const reponse=await fetch("http://localhost:5000/api/insertcontact",{
+      const reponse=await fetch(`${process.env.REACT_APP_API_URL}/api/insertcontact`,{
         headers:{'Content-Type':'application/json'},
         method:'post',
         body: formdata,

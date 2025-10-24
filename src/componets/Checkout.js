@@ -31,7 +31,7 @@ const Checkout = () => {
 
     console.log(JSON.stringify({ userId, items, shippingAddress: address, totalAmount }))
     // Step 1: Create Order
-  const orderRes = await fetch('http://localhost:5000/api/placeorder', {
+  const orderRes = await fetch(`${process.env.REACT_APP_API_URL}/api/placeorder`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ userId, items, shippingAddress: address, totalAmount })
@@ -50,7 +50,7 @@ const Checkout = () => {
         // Payment successful
 
         // Step 3: Update backend with payment success
-        const sellingpriceRes = await fetch(`http://localhost:5000/api/updatepayment/${orderData._id}`, {
+        const sellingpriceRes = await fetch(`${process.env.REACT_APP_API_URL}/api/updatepayment/${orderData._id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

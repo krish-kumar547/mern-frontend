@@ -11,7 +11,7 @@ const AdminOrderDetails = () => {
   useEffect(() => {
     const fetchOrderDetails = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/adminorderdetails/${orderId}`);
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/adminorderdetails/${orderId}`);
         const data = await res.json();
         setOrder(data);
         setLoading(false);
@@ -26,7 +26,7 @@ const AdminOrderDetails = () => {
 
   const updateOrderStatus = async (status) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/updateorderstatus/${orderId}`, {
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/updateorderstatus/${orderId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status }),

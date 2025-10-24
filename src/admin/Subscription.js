@@ -4,7 +4,7 @@ export default function Subscription() {
 
     const [items, setitems]=useState([]);
     useEffect(()=>{
-        fetch("http://localhost:5000/api/subscription")
+        fetch(`${process.env.REACT_APP_API_URL}/api/subscription`)
         .then(response=>response.json())
         .then(data=>setitems(data))
         .catch(error=>console.log(error))

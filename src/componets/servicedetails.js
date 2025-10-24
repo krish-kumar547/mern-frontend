@@ -31,7 +31,7 @@ export default function Servicedetails(){
 
    const [items, setitems]=useState([]);
    useEffect(()=>{
-             fetch(`http://localhost:5000/api/productbycategory/${id}`)
+             fetch(`${process.env.REACT_APP_API_URL}/api/productbycategory/${id}`)
              .then(response=>response.json())
              .then(data=>setitems(data))
              .catch(error=>console.log(error))

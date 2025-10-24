@@ -20,7 +20,7 @@ export default function Blog(){
   const [editId, setEditId]= useState("")
    const [items, setitems]=useState([]);
        useEffect(()=>{
-           fetch("http://localhost:5000/api/Blog")
+           fetch(`${process.env.REACT_APP_API_URL}/api/Blog`)
            .then(response=>response.json())
            .then(data=>setitems(data))
            .catch(error=>console.log(error))
@@ -77,7 +77,7 @@ useEffect(()=>{
     try{
         if(editId)
       {
-          const reponse=await fetch(`http://localhost:5000/api/updateBlog/${editId}`,{
+          const reponse=await fetch(`${process.env.REACT_APP_API_URL}/api/updateBlog/${editId}`,{
                 headers:{'Content-Type':'application/json'},
                 method:'put',
                 body: formdata,
@@ -95,7 +95,7 @@ useEffect(()=>{
       }
       else
       {
-      const reponse=await fetch("http://localhost:5000/api/insertBlog",{
+      const reponse=await fetch(`${process.env.REACT_APP_API_URL}/api/insertBlog`,{
         headers:{'Content-Type':'application/json'},
         method:'post',
         body: formdata,
@@ -119,7 +119,7 @@ useEffect(()=>{
 const handleDelete=async(id)=>{
   if(!window.confirm('Are you sure to delete this blog?')) return;
   try{
-    const response=await fetch(`http://localhost:5000/api/deleteBlog/${id}`,{
+    const response=await fetch(`${process.env.REACT_APP_API_URL}/api/deleteBlog/${id}`,{
       method:'DELETE',
     });
     if(response.ok)

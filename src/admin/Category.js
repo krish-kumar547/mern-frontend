@@ -10,7 +10,7 @@ export default function Category(){
 const [editId, setEditId]= useState("")
     const [items, setitems]=useState([]);
        useEffect(()=>{
-           fetch("http://localhost:5000/api/categories")
+           fetch(`${process.env.REACT_APP_API_URL}/api/categories`)
            .then(response=>response.json())
            .then(data=>setitems(data))
            .catch(error=>console.log(error))
@@ -45,7 +45,7 @@ const handlesubmit= async (e)=>{
     try{
       if(editId)
       {
-          const reponse=await fetch(`http://localhost:5000/api/updateCategory/${editId}`,{
+          const reponse=await fetch(`${process.env.REACT_APP_API_URL}/api/updateCategory/${editId}`,{
                 headers:{'Content-Type':'application/json'},
                 method:'put',
                 body: formdata,
@@ -62,7 +62,7 @@ const handlesubmit= async (e)=>{
             }
       }
       else{
-              const reponse=await fetch("http://localhost:5000/api/insertcategory",{
+              const reponse=await fetch(`${process.env.REACT_APP_API_URL}/api/insertcategory`,{
                 headers:{'Content-Type':'application/json'},
                 method:'post',
                 body: formdata,
@@ -91,7 +91,7 @@ const handlesubmit= async (e)=>{
 const handleDelete=async(id)=>{
   if(!window.confirm('Are you sure to delete this category?')) return;
   try{
-    const response=await fetch(`http://localhost:5000/api/deleteCategory/${id}`,{
+    const response=await fetch(`${process.env.REACT_APP_API_URL}/api/deleteCategory/${id}`,{
       method:'DELETE',
     });
     if(response.ok)

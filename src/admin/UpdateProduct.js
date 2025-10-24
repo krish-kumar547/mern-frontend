@@ -30,7 +30,7 @@ export default function UpdateProduct(){
   
    const [catitems, setcatitems]=useState([]);
        useEffect(()=>{
-           fetch("http://localhost:5000/api/categories")
+           fetch(`${process.env.REACT_APP_API_URL}/api/categories`)
            .then(response=>response.json())
            .then(data=>setcatitems(data))
            .catch(error=>console.log(error))
@@ -47,7 +47,7 @@ export default function UpdateProduct(){
 
   useEffect(() => {
     // fetch product details by ID
-    fetch(`http://localhost:5000/api/products/${id}`)
+    fetch(`${process.env.REACT_APP_API_URL}/api/products/${id}`)
       .then((res) => res.json())
       .then((data) => {
         settitle(data.title);
@@ -140,7 +140,7 @@ useEffect(()=>{
     try{
 
       
-        const response=await fetch(`http://localhost:5000/api/updateproduct/${id}`,{
+        const response=await fetch(`${process.env.REACT_APP_API_URL}/api/updateproduct/${id}`,{
                 headers:{'Content-Type':'application/json'},
                 method:'put',
                 body: formdata,

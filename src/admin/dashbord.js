@@ -10,7 +10,7 @@ const [counts, setCounts] = useState({
   });
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/getCount")
+    fetch(`${process.env.REACT_APP_API_URL}/api/getCount`)
       .then((response) => response.json()) // ✅ Parse JSON
       .then((data) => {
         console.log("Dashboard data:", data); // Optional: log to inspect

@@ -185,7 +185,7 @@ export default function Buynow() {
 
 
   useEffect(() => {
-    fetch(`http://localhost:5000/api/products/${id}`)
+    fetch(`${process.env.REACT_APP_API_URL}/api/products/${id}`)
       .then((response) => response.json())
       .then((data) => setitems(data))
       .catch((error) => console.log(error));

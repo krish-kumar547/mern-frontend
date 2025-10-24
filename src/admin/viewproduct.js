@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 export default function Viewproduct(){
      const [items, setitems]=useState([]);
               useEffect(()=>{
-                  fetch("http://localhost:5000/api/products")
+                  fetch(`${process.env.REACT_APP_API_URL}/api/products`)
                   .then(response=>response.json())
                   .then(data=>setitems(data))
                   .catch(error=>console.log(error))
@@ -13,7 +13,7 @@ export default function Viewproduct(){
 const handleDelete=async(id)=>{
   if(!window.confirm('Are you sure to delete this product?')) return;
   try{
-    const response=await fetch(`http://localhost:5000/api/deleteproduct/${id}`,{
+    const response=await fetch(`${process.env.REACT_APP_API_URL}/api/deleteproduct/${id}`,{
       method:'DELETE',
     });
     if(response.ok)

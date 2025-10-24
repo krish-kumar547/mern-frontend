@@ -43,7 +43,7 @@ function Download_card(props) {
 export default function Home() {
       const [items, setitems]=useState([]);
  useEffect(()=>{
-           fetch("http://localhost:5000/api/categories")
+           fetch(`${process.env.REACT_APP_API_URL}/api/categories`)
            .then(response=>response.json())
            .then(data=>setitems(data))
            .catch(error=>console.log(error))

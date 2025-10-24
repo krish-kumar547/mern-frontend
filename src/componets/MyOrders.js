@@ -7,7 +7,7 @@ const MyOrders = () => {
 
   useEffect(() => {
     const fetchOrders = async () => {
-      const res = await fetch(`http://localhost:5000/api/myorders/${userId}`);
+      const res = await fetch(`${process.env.REACT_APP_API_URL}/api/myorders/${userId}`);
       const data = await res.json();
       setOrders(data);
     };

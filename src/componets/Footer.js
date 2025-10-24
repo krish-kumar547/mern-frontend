@@ -191,7 +191,7 @@ export default function Footer() {
     const formdata = JSON.stringify({ email });
 
     try {
-      const response = await fetch("http://localhost:5000/api/insertsubscribe", {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/insertsubscribe`, {
         headers: { "Content-Type": "application/json" },
         method: "POST",
         body: formdata,

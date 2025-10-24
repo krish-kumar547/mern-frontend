@@ -25,7 +25,7 @@ export default function Product(){
   
    const [catitems, setcatitems]=useState([]);
        useEffect(()=>{
-           fetch("http://localhost:5000/api/categories")
+           fetch(`${process.env.REACT_APP_API_URL}/api/categories`)
            .then(response=>response.json())
            .then(data=>setcatitems(data))
            .catch(error=>console.log(error))
@@ -114,7 +114,7 @@ useEffect(()=>{
       "category":selcategory
     });
     try{
-      const reponse=await fetch("http://localhost:5000/api/insertproduct",{
+      const reponse=await fetch(`${process.env.REACT_APP_API_URL}/api/insertproduct`,{
         headers:{'Content-Type':'application/json'},
         method:'post',
         body: formdata,

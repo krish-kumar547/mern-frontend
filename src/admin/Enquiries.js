@@ -4,7 +4,7 @@ export default function Enquiries() {
 
     const [items, setitems]=useState([]);
     useEffect(()=>{
-        fetch("http://localhost:5000/api/enquiries")
+        fetch(`${process.env.REACT_APP_API_URL}/api/enquiries`)
         .then(response=>response.json())
         .then(data=>setitems(data))
         .catch(error=>console.log(error))
